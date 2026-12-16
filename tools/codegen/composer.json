@@ -3,7 +3,7 @@
     "description": "Development-only: installs json-api-client-codegen to generate the music-catalog example. It lives apart from the root project so the runtime's own tests still see a project without the codegen installed.",
     "license": "MIT",
     "require": {
-        "haddowg/json-api-client-codegen": "dev-main#ae71d9e0846be7c6afb6f0d4159838daea3206fe"
+        "haddowg/json-api-client-codegen": "dev-main#326c33fc4a6b91fbeb1be6accdbb28d46781e1fd"
     },
     "repositories": [
         {

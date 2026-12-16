@@ -8,6 +8,6 @@
     "test:specs-pin": "node --test .github/scripts/check-specs-pin.test.js"
   },
   "devDependencies": {
-    "@haddowg/json-api-symfony-specs": "2.1.1"
+    "@haddowg/json-api-symfony-specs": "2.32.0"
   }
 }

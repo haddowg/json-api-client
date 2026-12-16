@@ -20,6 +20,9 @@ against the TypeScript repository.
 | Declared links read through `_declaredLinks()` beside the raw `_links()` | Read on the links object | A PHP subclass cannot narrow `_links()`'s array to an object |
 | A link onto another origin is never followed | `allowCrossOriginLinks` opts in | Per-request headers go on every request; a second client with its own base URL serves the other origin |
 | A sort family is a `sortBy<Prefix>(suffix)` method | A family key is a template literal type accepted by `sort()` | PHP has no template literal types to check a key's prefix statically |
+| A to-one's `set()` is typed from its own relationship `PATCH` request | Typed from the update request's narrowing, with a warning when the `PATCH` differs | The PHP descriptor already holds each relation endpoint, so the endpoint's own request is read; the two agree wherever a server gates both alike |
+| A relation a write's request leaves out is absent from that write's input class and shape | The descriptor marks it `refusedOn` and the input type omits it | The create and update inputs are separate classes, each built from its own request, so no flag is needed |
+| A type that is only an action's document input gets a resource class nothing hydrates, beside its create forms | A descriptor entry with no read attributes | The class is where a type's write shape aliases and descriptor constants live |
 | An undiscriminated attribute union reads as a class per branch, picked by the member only that branch declares | A union of the branch object types, narrowed with `in` | PHP has no structural object types to narrow a decoded array on |
 
 ## To raise against json-api-ts

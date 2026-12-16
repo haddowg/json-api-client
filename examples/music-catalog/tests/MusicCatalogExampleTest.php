@@ -13,6 +13,7 @@ use haddowg\JsonApiClient\Examples\MusicCatalog\AlbumTracksRelatedQuery;
 use haddowg\JsonApiClient\Examples\MusicCatalog\Artist;
 use haddowg\JsonApiClient\Examples\MusicCatalog\InsufficientScopeError;
 use haddowg\JsonApiClient\Examples\MusicCatalog\MusicCatalogClient;
+use haddowg\JsonApiClient\Examples\MusicCatalog\Reissue;
 use haddowg\JsonApiClient\Examples\MusicCatalog\ResourceNotFoundError;
 use haddowg\JsonApiClient\Examples\MusicCatalog\Support\ExampleServer;
 use haddowg\JsonApiClient\Examples\MusicCatalog\Track;
@@ -188,6 +189,35 @@ final class MusicCatalogExampleTest extends TestCase
 
         $summary = $client->albums->actions()->summary();
         self::assertSame(['published' => 12, 'unpublished' => 3, 'total' => 15], $summary['albums']);
+    }
+
+    public function testAnActionTakesATypeNoResponseRenders(): void
+    {
+        $client = $this->client;
+
+        $album = $client->albums->id('1')->actions()->reissue(['releasedAt' => '2001-10-01']);
+        self::assertSame('Abbey Road', $album->title());
+
+        $album = $client->albums->id('1')->actions()->reissue(
+            Reissue::create()->releasedAt(new \DateTimeImmutable('2001-10-01T00:00:00+00:00')),
+        );
+        self::assertSame('1', $album->id());
+
+        self::assertSame(
+            '{"data":{"type":"reissues","attributes":{"releasedAt":"2001-10-01T00:00:00+00:00"}}}',
+            (string) $this->lastRequest()->getBody(),
+        );
+    }
+
+    public function testARelatedTypeTheServerDoesNotServeIsAReference(): void
+    {
+        $client = $this->client;
+
+        $owner = $client->playlists->id('0b9e3c34-2f4e-4c1a-9a57-6d3b2a1f8c10')->get()->ownerRef();
+
+        self::assertNotNull($owner);
+        self::assertSame('users', $owner->type);
+        self::assertSame('1', $owner->id);
     }
 
     public function testRunAnAtomicBatch(): void

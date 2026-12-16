@@ -16,6 +16,10 @@ $album->tracks()->remove([Track::ref('7')]);
 $album->tracks()->replace([Track::ref('1'), Track::ref('2')]);
 ```
 
+A to-one's `set()` takes what its relationship endpoint does. Where the server only lets the
+relation be cleared, `set()` takes `null` alone, and where it never lets it be cleared, `set()`
+takes no `null`.
+
 A to-many's related read filters and sorts by the relation's own vocabulary, through the same
 closure a [Relationship Query](filtering-and-sorting.md#relationship-queries) takes:
 
