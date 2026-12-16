@@ -9,8 +9,12 @@ $summary = $client->albums->actions()->summary();
 $summary['albums']['total']; // 15
 
 $csv = $client->albums->actions()->export(accept: 'text/csv'); // 'id,title,…'
-$album = $client->albums->id('1')->actions()->reissue(['title' => 'Abbey Road (Anniversary)']);
+$album = $client->albums->id('1')->actions()->reissue(['releasedAt' => '2001-10-01']);
 ```
+
+`reissue` takes a document of `reissues`, a type the catalog never renders and has no endpoint for.
+Such a type still gets its create forms, `Reissue::create()` and `ReissueCreate`, because the
+action's request describes them, and nothing else: no `$client->reissues`, no update input.
 
 ## What each action looks like
 

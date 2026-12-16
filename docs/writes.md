@@ -80,6 +80,16 @@ A relation setter takes the related resource, a bare reference from `Artist::ref
 to clear a to-one. In an [atomic batch](atomic-operations.md) it also takes a resource created
 earlier in the same batch.
 
+Each write takes exactly the relations its own request lists, so a relation only a create may set
+has no setter on the update input and no key in its array shape. A request can also narrow what a
+to-one takes. Where the server lets an update clear a relation but never point it at another
+resource, the update's setter takes `null` and nothing else. Where it never lets the relation be
+cleared, the setter takes no `null`. The create keeps its own typing either way, and passing the
+wrong one is a PHPStan error, not a `403` at run time.
+
+A relation to a type the server does not serve, one its document names only by an identifier,
+takes a bare `Identifier` and reads back as one.
+
 ## Next
 
 - [Relationships](relationships.md): writing one relationship on its own.
