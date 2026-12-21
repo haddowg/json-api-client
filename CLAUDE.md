@@ -123,6 +123,14 @@ catalogues, core's included, with a typed `meta()` where the code declares `meta
 generated client hands its `<Client>ErrorCodes::MAP` to `ClientOptions::withErrorCodes()`; dispatch
 goes through that map alone (ADR 0021).
 
+## Names in docs, tests and fixtures
+
+These packages are public. Write new docs, tests and fixtures in the music catalog's domain or
+another neutral one. Never copy names or shapes from a real application you have seen in a bug
+report or in its code: its entities, types, fields or routes. Some older docs and tests use an
+advertising vocabulary (agencies, advertisers, publishers, user companies). Leave those as they
+are, but don't add to them.
+
 ## Working with the siblings
 
 `../json-api-client-codegen` produces what this runtime consumes, so a change to a generated
